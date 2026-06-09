@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0C0C0C">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SANTO CAOS — Cotización: Campañas de Pauta Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cian: #00eed0;
+    --ultra: #6939e4;
+    --nube: #e9e9e9;
+    --marea: #0197af;
+    --carbon: #0C0C0C;
+    --white: #FFFFFF;
+    --bg-deep: #07070a;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Poppins', sans-serif;
+    background: var(--carbon);
+    color: var(--nube);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ============ FONDO ESTÁTICO (optimizado iOS/móvil) ============ */
+  .bg-grid{
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,238,208,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,238,208,0.035) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+    pointer-events: none;
+    will-change: auto;
+  }
+  /* Glows como gradientes radiales en el body — sin blur ni animación pesada en móvil */
+  body::before{
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(0,238,208,0.18), transparent 35%),
+      radial-gradient(circle at 100% 100%, rgba(105,57,228,0.22), transparent 40%);
+  }
+  /* Solo desktop: agregamos los blobs con blur y animación */
+  @media (min-width: 968px) and (hover: hover){
+    body::before{ display: none; }
+    .glow-1, .glow-2{
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      will-change: transform;
+    }
+    .glow-1{
+      width: 500px; height: 500px;
+      background: var(--cian);
+      top: -150px; left: -150px;
+      animation: float1 14s ease-in-out infinite;
+    }
+    .glow-2{
+      width: 600px; height: 600px;
+      background: var(--ultra);
+      bottom: -200px; right: -200px;
+      animation: float2 18s ease-in-out infinite;
+    }
+    @keyframes float1{
+      0%,100%{ transform: translate(0,0) scale(1); }
+      50%{ transform: translate(100px,80px) scale(1.15); }
+    }
+    @keyframes float2{
+      0%,100%{ transform: translate(0,0) scale(1); }
+      50%{ transform: translate(-120px,-60px) scale(1.1); }
+    }
+  }
+  /* En móvil/tablet ocultamos los blobs */
+  @media (max-width: 967px){
+    .glow-1, .glow-2{ display: none !important; }
+  }
+
+  .container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ HEADER ============ */
+  .header{
+    text-align: center;
+    margin-bottom: 80px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+  .logo{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .logo span.o{
+    display:inline-block;
+    width: 0.85em; height: 0.85em;
+    border: 4px solid var(--cian);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--cian), inset 0 0 10px rgba(0,238,208,0.4);
+    vertical-align: middle;
+    margin: 0 4px;
+  }
+  @media (min-width: 968px){
+    .logo span.o{ animation: pulseO 2.5s ease-in-out infinite; }
+    @keyframes pulseO{
+      0%,100%{ box-shadow: 0 0 20px var(--cian), inset 0 0 10px rgba(0,238,208,0.4); }
+      50%{ box-shadow: 0 0 35px var(--cian), inset 0 0 18px rgba(0,238,208,0.6); }
+    }
+  }
+  .logo .reverse{ display:inline-block; transform: scaleX(-1); }
+  .tagline{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--cian);
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    text-align: center;
+    margin-bottom: 80px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+  }
+  .badge{
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 8px 16px;
+    border: 1px solid rgba(0,238,208,0.3);
+    border-radius: 999px;
+    color: var(--cian);
+    background: rgba(0,238,208,0.05);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1{
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 .accent{
+    background: linear-gradient(135deg, var(--cian) 0%, var(--ultra) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    display: inline-block;
+  }
+  .hero h1 .accent::after{
+    content: '';
+    position:absolute;
+    bottom: -4px; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--cian), var(--ultra));
+    transform-origin: left;
+    animation: lineExpand 1.2s ease forwards 1.5s;
+    transform: scaleX(0);
+  }
+  @keyframes lineExpand{ to{ transform: scaleX(1); } }
+  .hero p.lead{
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: rgba(233,233,233,0.75);
+    font-weight: 300;
+  }
+
+  /* ============ PROCESO ============ */
+  .section-title{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--cian);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .section-heading{
+    text-align: center;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 60px;
+    color: var(--white);
+  }
+
+  .proceso{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 100px;
+  }
+  .step{
+    text-align: center;
+    padding: 28px 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    transition: border-color .3s ease, transform .3s ease;
+  }
+  .step:hover{
+    border-color: var(--cian);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(0,238,208,0.15);
+  }
+  .step .num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cian);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .step h3{
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 768px){
+    .proceso{ grid-template-columns: repeat(2,1fr); }
+  }
+
+  /* ============ PLANES ============ */
+  .planes{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  @media (max-width: 968px){
+    .planes{ grid-template-columns: 1fr; }
+  }
+  .plan{
+    position: relative;
+    border-radius: 18px;
+    padding: 36px 28px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all .4s ease;
+    overflow: hidden;
+  }
+  .plan::before{
+    content:'';
+    position:absolute;
+    inset: 0;
+    border-radius: 18px;
+    padding: 1px;
+    background: linear-gradient(135deg, transparent 30%, rgba(0,238,208,0.4) 50%, transparent 70%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .4s;
+  }
+  .plan:hover::before{ opacity: 1; }
+  .plan:hover{
+    transform: translateY(-6px);
+    background: linear-gradient(180deg, rgba(0,238,208,0.06) 0%, rgba(105,57,228,0.04) 100%);
+  }
+  .plan.featured{
+    background: linear-gradient(180deg, rgba(105,57,228,0.15) 0%, rgba(0,238,208,0.08) 100%);
+    border: 1.5px solid rgba(0,238,208,0.4);
+    transform: scale(1.03);
+    box-shadow: 0 20px 60px rgba(105,57,228,0.25);
+  }
+  .plan.featured:hover{ transform: scale(1.03) translateY(-6px); }
+  .plan-tag{
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--cian), var(--ultra));
+    color: var(--carbon);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .plan-name{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--cian);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .plan-title{
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: var(--white);
+  }
+  .plan-sub{
+    font-size: 13px;
+    color: rgba(233,233,233,0.6);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .plan-price{
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .plan-price .currency{
+    font-size: 18px;
+    color: var(--cian);
+    font-weight: 600;
+  }
+  .plan-price .amount{
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--white);
+  }
+  .plan-price .cents{
+    font-size: 18px;
+    color: rgba(233,233,233,0.6);
+  }
+  .plan-period{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(0,238,208,0.8);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+  .plan-features{
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .plan-features li{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13.5px;
+    color: rgba(233,233,233,0.85);
+    line-height: 1.5;
+  }
+  .plan-features li:last-child{ border-bottom: none; }
+  .plan-features li::before{
+    content: '';
+    flex-shrink: 0;
+    width: 16px; height: 16px;
+    margin-top: 4px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300eed0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  .plan-features li.bonus{ color: var(--cian); font-weight: 500; }
+  .plan-features li.bonus::before{
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300eed0'><polygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/></svg>");
+  }
+  .plan-cta{
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all .3s ease;
+    border: 1.5px solid var(--cian);
+    color: var(--cian);
+    background: transparent;
+    cursor: pointer;
+  }
+  .plan-cta:hover{
+    background: var(--cian);
+    color: var(--carbon);
+    box-shadow: 0 10px 30px rgba(0,238,208,0.4);
+    transform: translateY(-2px);
+  }
+  .plan.featured .plan-cta{
+    background: linear-gradient(135deg, var(--cian), var(--ultra));
+    color: var(--carbon);
+    border: none;
+    font-weight: 700;
+  }
+  .plan.featured .plan-cta:hover{
+    box-shadow: 0 15px 40px rgba(105,57,228,0.5);
+    transform: translateY(-2px);
+  }
+
+  /* ============ COMPARATIVA ============ */
+  .compare-wrap{
+    margin-bottom: 100px;
+    overflow-x: auto;
+  }
+  .compare{
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .compare th, .compare td{
+    padding: 16px 18px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+  }
+  .compare th{
+    background: rgba(0,238,208,0.05);
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--cian);
+    font-weight: 600;
+  }
+  .compare td:first-child, .compare th:first-child{
+    text-align: left;
+    color: rgba(233,233,233,0.9);
+    font-weight: 500;
+  }
+  .compare td .check{ color: var(--cian); font-size: 18px; }
+  .compare td .x{ color: rgba(233,233,233,0.2); font-size: 16px; }
+  .compare tbody tr:hover{ background: rgba(0,238,208,0.03); }
+  .compare th.featured-col{
+    background: linear-gradient(180deg, rgba(105,57,228,0.25), rgba(0,238,208,0.1));
+    color: var(--white);
+  }
+
+  /* ============ POR QUÉ NOSOTROS ============ */
+  .why{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 100px;
+  }
+  @media (max-width: 768px){ .why{ grid-template-columns: 1fr; } }
+  .why-card{
+    padding: 28px 24px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all .3s ease;
+  }
+  .why-card:hover{
+    border-color: var(--cian);
+    background: rgba(0,238,208,0.04);
+  }
+  .why-num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--cian), var(--ultra));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .why-card h4{
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .why-card p{
+    font-size: 13.5px;
+    color: rgba(233,233,233,0.7);
+    line-height: 1.6;
+  }
+
+  /* ============ CIERRE ============ */
+  .closer{
+    text-align: center;
+    padding: 60px 30px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(105,57,228,0.2), rgba(0,238,208,0.1));
+    border: 1px solid rgba(0,238,208,0.25);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 60px;
+  }
+  .closer::before{
+    content:'';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(0,238,208,0.2), transparent 40%),
+      radial-gradient(circle at 80% 50%, rgba(105,57,228,0.25), transparent 40%);
+    z-index: 0;
+  }
+  .closer > *{ position: relative; z-index: 1; }
+  .closer h2{
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .closer p{
+    color: rgba(233,233,233,0.85);
+    margin-bottom: 32px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 16px;
+  }
+  .cta-final{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #25D366, #1ebd5b);
+    color: white;
+    padding: 18px 36px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 14px;
+    transition: all .3s ease;
+    box-shadow: 0 15px 40px rgba(37,211,102,0.3);
+  }
+  .cta-final:hover{
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(37,211,102,0.5);
+  }
+  .cta-final svg{ width: 22px; height: 22px; }
+
+  /* ============ FOOTER ============ */
+  .footer{
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: rgba(233,233,233,0.5);
+    font-size: 12px;
+  }
+  .footer a{ color: var(--cian); text-decoration: none; }
+  .footer .meta{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    opacity: 0.5;
+  }
+
+  /* ============ ANIMACIONES ============ */
+  @keyframes fadeUp{
+    from{ opacity: 0; transform: translateY(30px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+  .reveal{
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all .8s ease;
+  }
+  .reveal.visible{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal{ opacity: 1; transform: none; }
+  }
+
+  /* ============ NOTA ============ */
+  .nota{
+    margin-top: 40px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--cian);
+    background: rgba(0,238,208,0.04);
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+    color: rgba(233,233,233,0.75);
+    line-height: 1.7;
+  }
+  .nota strong{ color: var(--cian); }
+
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        SANT<span class="o"></span>&nbsp;C<span class="reverse">A</span>OS
+      </div>
+      <div class="tagline">ESTUDIO CREATIVO · ORDEN EN EL DESORDEN</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="badge">// COTIZACIÓN OFICIAL</span>
+      <h1>Campañas de pauta digital con <span class="accent">resultados medibles</span></h1>
+      <p class="lead">No vendemos diseño bonito. Construimos sistemas visuales que mueven ventas. Diseño con método. Estrategia con actitud.</p>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="reveal">
+      <div class="section-title">// FLUJO DE TRABAJO</div>
+      <h2 class="section-heading">Cómo trabajamos contigo</h2>
+      <div class="proceso">
+        <div class="step">
+          <div class="num">01 / ENTENDEMOS</div>
+          <h3>Auditoría &amp; Estrategia</h3>
+        </div>
+        <div class="step">
+          <div class="num">02 / CONSTRUIMOS</div>
+          <h3>Producción &amp; Edición</h3>
+        </div>
+        <div class="step">
+          <div class="num">03 / LANZAMOS</div>
+          <h3>Pauta &amp; Distribución</h3>
+        </div>
+        <div class="step">
+          <div class="num">04 / MEDIMOS</div>
+          <h3>Acompañamiento &amp; Cierre</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANES -->
+    <section class="reveal">
+      <div class="section-title">// PLANES DISPONIBLES</div>
+      <h2 class="section-heading">Elige tu nivel de impacto</h2>
+
+      <div class="planes">
+
+        <!-- PLAN 1 -->
+        <article class="plan">
+          <div class="plan-name">// PLAN 01</div>
+          <h3 class="plan-title">Despegue</h3>
+          <p class="plan-sub">Para marcas que necesitan activar su presencia con foco y método.</p>
+          <div class="plan-price">
+            <span class="currency">COP</span>
+            <span class="amount">$250.000</span>
+          </div>
+          <div class="plan-period">/ MES</div>
+          <ul class="plan-features">
+            <li>Auditoría del ecosistema digital actual</li>
+            <li>Evaluación de mercado y competencia</li>
+            <li>Planeación y guiones según el enfoque de la campaña</li>
+            <li>1 sesión de fotografía y video — <strong>4 horas</strong> con nuestro equipo de grabación</li>
+            <li>Edición dinámica enfocada en persuasión y venta</li>
+            <li>Publicación en redes sociales con palabras clave estratégicas</li>
+            <li>Montaje en Google Ads: <strong>4 videos · 1 campaña</strong></li>
+            <li>Recomendación de presupuesto de pauta para el cliente</li>
+            <li>Acompañamiento y revisión en proceso de cierre de ventas</li>
+          </ul>
+          <a class="plan-cta" href="https://wa.me/573004210924?text=Hola%20Santo%20Caos%2C%20quiero%20separar%20el%20Plan%20Despegue%20%28%24250.000%29." target="_blank" rel="noopener">Quiero el Despegue</a>
+        </article>
+
+        <!-- PLAN 2 -->
+        <article class="plan featured">
+          <div class="plan-tag">⚡ Más elegido</div>
+          <div class="plan-name">// PLAN 02</div>
+          <h3 class="plan-title">Velocidad</h3>
+          <p class="plan-sub">Para quienes ya quieren cerrar ventas, no solo verse bien.</p>
+          <div class="plan-price">
+            <span class="currency">COP</span>
+            <span class="amount">$350.000</span>
+          </div>
+          <div class="plan-period">/ MES</div>
+          <ul class="plan-features">
+            <li>Auditoría del ecosistema digital actual</li>
+            <li>Evaluación de mercado y competencia</li>
+            <li>Planeación y guiones según el enfoque de la campaña</li>
+            <li>1 sesión de fotografía y video — <strong>5 horas</strong> con nuestro equipo de grabación</li>
+            <li>Edición dinámica enfocada en persuasión y venta</li>
+            <li>Publicación en redes sociales con palabras clave estratégicas</li>
+            <li>Montaje en Google Ads: <strong>5 videos + 1 estática · 1 campaña</strong></li>
+            <li>Recomendación de presupuesto de pauta para el cliente</li>
+            <li class="bonus">Guiones de cierre para WhatsApp + respuestas rápidas</li>
+            <li>Acompañamiento y revisión en proceso de cierre de ventas</li>
+          </ul>
+          <a class="plan-cta" href="https://wa.me/573004210924?text=Hola%20Santo%20Caos%2C%20quiero%20separar%20el%20Plan%20Velocidad%20%28%24350.000%29." target="_blank" rel="noopener">Arrancar con Velocidad →</a>
+        </article>
+
+        <!-- PLAN 3 -->
+        <article class="plan">
+          <div class="plan-name">// PLAN 03</div>
+          <h3 class="plan-title">Dominio</h3>
+          <p class="plan-sub">Estrategia integral para marcas que quieren liderar su categoría.</p>
+          <div class="plan-price">
+            <span class="currency">COP</span>
+            <span class="amount">$500.000</span>
+          </div>
+          <div class="plan-period">/ MES</div>
+          <ul class="plan-features">
+            <li>Auditoría del ecosistema digital actual</li>
+            <li>Evaluación de mercado y competencia</li>
+            <li>Planeación y guiones según el enfoque de la campaña</li>
+            <li>1 sesión de fotografía y video — <strong>8 horas</strong> con nuestro equipo de grabación</li>
+            <li>Edición dinámica enfocada en persuasión y venta</li>
+            <li>Publicación en redes sociales con palabras clave estratégicas</li>
+            <li>Montaje en Google Ads: <strong>5 videos + 4 estáticas · 2 campañas</strong></li>
+            <li>Recomendación de presupuesto de pauta para el cliente</li>
+            <li>Guiones de cierre para WhatsApp + respuestas rápidas</li>
+            <li>Acompañamiento y revisión en proceso de cierre de ventas</li>
+            <li class="bonus">Organización y capacitación del ecosistema TikTok Live</li>
+          </ul>
+          <a class="plan-cta" href="https://wa.me/573004210924?text=Hola%20Santo%20Caos%2C%20quiero%20separar%20el%20Plan%20Dominio%20%28%24500.000%29." target="_blank" rel="noopener">Quiero el Dominio</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- COMPARATIVA -->
+    <section class="reveal">
+      <div class="section-title">// COMPARA EN UN VISTAZO</div>
+      <h2 class="section-heading">¿Qué incluye cada plan?</h2>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Lo que recibes</th>
+              <th>Despegue</th>
+              <th class="featured-col">Velocidad</th>
+              <th>Dominio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Auditoría del ecosistema digital</td><td><span class="check">●</span></td><td><span class="check">●</span></td><td><span class="check">●</span></td></tr>
+            <tr><td>Evaluación de mercado</td><td><span class="check">●</span></td><td><span class="check">●</span></td><td><span class="check">●</span></td></tr>
+            <tr><td>Guiones estratégicos de campaña</td><td><span class="check">●</span></td><td><span class="check">●</span></td><td><span class="check">●</span></td></tr>
+            <tr><td>Sesión de foto y video (con equipo propio)</td><td>4 horas</td><td>5 horas</td><td>8 horas</td></tr>
+            <tr><td>Edición persuasiva (videos)</td><td>4</td><td>5</td><td>5</td></tr>
+            <tr><td>Piezas estáticas para pauta</td><td><span class="x">—</span></td><td>1</td><td>4</td></tr>
+            <tr><td>Campañas en Google Ads</td><td>1</td><td>1</td><td>2</td></tr>
+            <tr><td>Recomendación de presupuesto de pauta</td><td><span class="check">●</span></td><td><span class="check">●</span></td><td><span class="check">●</span></td></tr>
+            <tr><td>Publicación en redes con palabras clave</td><td><span class="check">●</span></td><td><span class="check">●</span></td><td><span class="check">●</span></td></tr>
+            <tr><td>Guiones de cierre para WhatsApp</td><td><span class="x">—</span></td><td><span class="check">●</span></td><td><span class="check">●</span></td></tr>
+            <tr><td>Acompañamiento en cierres de venta</td><td><span class="check">●</span></td><td><span class="check">●</span></td><td><span class="check">●</span></td></tr>
+            <tr><td>Capacitación TikTok Live</td><td><span class="x">—</span></td><td><span class="x">—</span></td><td><span class="check">●</span></td></tr>
+            <tr><td><strong>Inversión mensual</strong></td><td><strong>$250.000</strong></td><td><strong>$350.000</strong></td><td><strong>$500.000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- POR QUÉ NOSOTROS -->
+    <section class="reveal">
+      <div class="section-title">// LA DIFERENCIA</div>
+      <h2 class="section-heading">Por qué Santo Caos</h2>
+      <div class="why">
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <h4>Estrategia, no decoración</h4>
+          <p>Cada pieza nace de un objetivo medible. Si no genera impacto en ventas o percepción, no la hacemos.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <h4>IA con precisión brutal</h4>
+          <p>Combinamos inteligencia artificial con criterio humano para producir más rápido y con mayor calidad estratégica.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">03</div>
+          <h4>Equipo senior contigo</h4>
+          <p>Hablas directo con dirección estratégica, media buying senior y diseño visual con IA. Sin intermediarios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE / CTA FINAL -->
+    <section class="closer reveal">
+      <h2>¿Listo para vender más?</h2>
+      <p>Directo al grano, sin rodeos: respondes este mensaje, agendamos una llamada de 20 minutos, revisamos tu caso y te decimos exactamente qué plan te conviene.</p>
+      <a class="cta-final" href="https://wa.me/573004210924?text=Hola%20Santo%20Caos%20%E2%9A%A1%20Vi%20la%20cotizaci%C3%B3n%20y%20quiero%20separar%20uno%20de%20los%20planes." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar llamada por WhatsApp
+      </a>
+    </section>
+
+    <div class="nota">
+      <strong>// CONDICIONES</strong><br>
+      · Precios en pesos colombianos (COP) · Servicio mensual recurrente · El presupuesto de pauta en Google/Meta corre por cuenta del cliente y se recomienda según el caso · La sesión de foto/video se agenda dentro de los primeros 7 días del mes · Vigencia de esta cotización: 15 días.
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>SANTO CAOS · Estudio Creativo · Bogotá, Colombia</div>
+      <div class="meta">marketing@santocaos.co · @santocaoscol · behance.net/santocaoscol</div>
+    </footer>
+
+  </div>
+
+<script>
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); }
+    });
+  },{ threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
